@@ -32,213 +32,187 @@
         <a href="raw/">Raw</a>
       </nav>
       <p>
-        How can renormalisation group ideas help explain the construction of
-        the critical two-dimensional stochastic heat flow?
+        The proposed renormalisation group construction gives a heat equation
+        for the critical two-dimensional stochastic heat flow (SHF).
+        A single random linear operator determines the forcing term for all
+        initial times and all smooth, compactly supported initial profiles.
       </p>
       <p class="authors">
         Leonard Ferdinand (tbc),
         <a href="https://gabriel-maths.github.io/">Simon Gabriel</a>,
         <a href="https://sites.google.com/view/fabian-hoefer">Fabian Höfer</a>,
         <a href="https://people.epfl.ch/colin.piernot/?lang=en">Colin Piernot</a>,
+        <a href="https://rosati-tom.github.io/">Tommaso Rosati</a>,
         <a href="https://warwick.ac.uk/fac/sci/maths/people/staff/xiez/">Zuodi Xie</a>,
         <a href="https://zygouras.github.io/">Nikos Zygouras</a>
       </p>
       <p><em>Anyone is welcome to join and contribute. Please contact anyone in the list above.</em></p>
 
-      <section class="research-results" aria-labelledby="shf-from-she">
-        <h3 id="shf-from-she">The stochastic heat flow from the stochastic heat equation</h3>
+      <div class="research-results">
+        <h3 id="shf-from-she">Two scales in the stochastic heat equation</h3>
         <p>
-          Let \(p_r\) be the heat kernel for \(\tfrac12\Delta\) on \(\mathbb R^2\)
-          and write \(P_rf=p_r*f\). Fix \(\vartheta\in\mathbb R\), an initial time
-          \(s\) and a smooth, compactly supported profile \(f\). Mollify space–time
-          white noise \(W\) in space by setting
-          \(\xi^{(\varepsilon)}=p_{\varepsilon^2/2}*_{\mathrm{space}}W\).
-          The microscopic field \(u_\varepsilon^{(\varepsilon)}\) solves the Itô equation
+          We start the Itô stochastic heat equation on \(\mathbb R^2\) at time
+          \(s\) with a smooth, compactly supported profile \(f\).
+          We smooth the multiplicative space–time white noise in space at
+          scale \(\varepsilon\). Its strength depends on \(\varepsilon\) and a
+          fixed critical parameter \(\vartheta\in\mathbb R\).
         </p>
-        <div class="display-math">
-          \[
-          \begin{aligned}
-          \mathrm d u_\varepsilon^{(\varepsilon)}
-          &=\tfrac12\Delta u_\varepsilon^{(\varepsilon)}\,\mathrm dt
-          +\beta_\varepsilon u_\varepsilon^{(\varepsilon)}\xi^{(\varepsilon)}(\mathrm dt),\\
-          u_\varepsilon^{(\varepsilon)}(s)&=f,\qquad
-          \beta_\varepsilon^{-2}=\frac{2\log(1/\varepsilon)-\vartheta}{4\pi}.
-          \end{aligned}
-          \]
-        </div>
-        <p>
-          Write \(h(t)=\mathbf 1_{\{t>s\}}P_{t-s}f\) for the free heat evolution.
-          At scale \(\mu\), the retained propagator \(G_\mu\) suppresses time lags
-          of order \(\mu^2\) and below. Choose a smooth non-increasing cut-off
-          \(\chi\colon[0,\infty)\to[0,1]\) equal to \(1\) on \([0,e^{-1}]\) and
-          \(0\) on \([e,\infty)\), with \(\chi(u)^2+\chi(1/u)^2=1\) for \(u>0\). Set
-        </p>
-        <div class="display-math">
-          \[
-          (G_\mu\varphi)(t)
-          =\int_0^\infty[1-\chi(r/\mu^2)]P_r\varphi(t-r)\,\mathrm dr.
-          \]
-        </div>
-        <p>
-          The full heat propagator is \(G=G_0\), and \(G_\infty=0\).
-          For \(\mu>\varepsilon\), the effective force \(F_\mu^{(\varepsilon)}\) is
-          a random linear operator. Given an input \(v\), it combines the direct
-          noise term with the response carried by the removed propagator.
-        </p>
-        <div class="display-math">
-          \[
-          \begin{aligned}
-          w_{\varepsilon,\mu}[v]&=(G-G_\mu)F_\mu^{(\varepsilon)}[v],\\
-          F_\mu^{(\varepsilon)}[v]&=\beta_\varepsilon(v+w_{\varepsilon,\mu}[v])\xi^{(\varepsilon)},\\
-          u_\mu^{(\varepsilon)}&=h+G_\mu F_\mu^{(\varepsilon)}[u_\mu^{(\varepsilon)}].
-          \end{aligned}
-          \]
-        </div>
-        <p>
-          The force kernel acts on tests \(\psi(s,x;t,y)\) in the two space–time
-          endpoints. To normalise it, use the running coupling \(g_\mu\) and
-          amplitude \(\beta_\mu\), where \(\gamma\) is Euler’s constant.
-        </p>
-        <div class="display-math">
-          \[
-          g_\mu=\frac{4\pi}{\displaystyle\gamma+\int_0^\infty
-          (1-\chi(r/\mu^2)^2)e^{-e^\vartheta r}\,\frac{\mathrm dr}{r}},
-          \qquad \beta_\mu=\sqrt{g_\mu},\qquad F_\mu=\beta_\mu V_\mu.
-          \]
-        </div>
-        <details id="cutoff-amplitude">
-          <summary>Cut-off amplitude in equation (4.8)</summary>
+        <details>
+          <summary>The equation and the critical noise strength</summary>
           <p>
-            Set \(g_\varepsilon=\beta_\varepsilon^2\) and \(\Phi=p_1\).
-            On \(L^2(\Phi(y)\,\mathrm dy)\), let \(K_{\varepsilon,\mu}(\ell)\)
-            be the integral operator with kernel
+            Let \(p_r\) be the heat kernel for \(\tfrac12\Delta\).
+            We convolve space–time white noise with \(p_{\varepsilon^2/2}\)
+            in space only to obtain \(\xi^{(\varepsilon)}\).
+            The microscopic field \(u\) starts from \(u(s)=f\) and solves
           </p>
           <div class="display-math">
             \[
-            K_{\varepsilon,\mu}(\ell;y,y')
-            =\int_0^\infty\chi(r/\mu^2)^2e^{-\ell r}
-            p_{2r}(\varepsilon(y-y'))\,\mathrm dr.
+            \mathrm du=\tfrac12\Delta u\,\mathrm dt
+            +\beta_\varepsilon u\,\xi^{(\varepsilon)}(\mathrm dt).
             \]
           </div>
+          <p>For small \(\varepsilon&gt;0\), we choose \(\beta_\varepsilon&gt;0\) so that</p>
           <div class="display-math">
             \[
-            (\beta_\mu^{(\varepsilon)})^2=
-            \big\langle 1,(g_\varepsilon^{-1}I-K_{\varepsilon,\mu}(e^\vartheta))^{-1}1
-            \big\rangle_{L^2(\Phi(y)\,\mathrm dy)}.
-            \tag{4.8}
+            \beta_\varepsilon^{-2}
+            =\frac{2\log(1/\varepsilon)-\vartheta}{4\pi}.
             \]
           </div>
         </details>
-
         <p>
-          Write \(\mathsf{SHF}(\vartheta)\) for the critical planar stochastic
-          heat flow with parameter \(\vartheta\). Applying it to \(f\) at time
-          \(s\) gives the field whose pairing with \(g\) at time \(t>s\) is
-          \(\int f(x)g(y)\,\mathsf{SHF}_{s,t}^{\vartheta}(\mathrm dx,\mathrm dy)\).
-          <a href="https://arxiv.org/abs/2412.10311">Caravenna, Sun and Zygouras</a>
+          At a second scale \(\mu&gt;\varepsilon\), a smooth cut-off splits the
+          heat propagator \(G\) into two parts. We retain the long time lags
+          in \(G_\mu\). The effective force \(F_\mu^{(\varepsilon)}\) combines
+          the direct noise term with the response from shorter lags of order
+          \(\mu^2\) or less. The construction uses a cubic
+          recursion and a contraction argument for the remainder.
         </p>
 
-        <!-- Results from page 4 of the manuscript compiled from she-to-shf-rg/she-to-shf.tex. -->
-        <h4>Results from the manuscript</h4>
         <section class="statement" aria-labelledby="force-trajectory">
-          <h5 id="force-trajectory">Theorem 1 (Convergence of the force trajectory).</h5>
-          <p>
-            As \(\varepsilon\downarrow0\), \((F_\mu^{(\varepsilon)})_{\mu&gt;0}\) converges in law to \((F_\mu)_{\mu&gt;0}\) in
+          <h3 id="force-trajectory">Theorem 1. The effective force converges as the smoothing vanishes</h3>
+          <p id="force-trajectory-space">
+            First let \(\varepsilon\downarrow0\). The entire trajectory
+            \(\mu\mapsto F_\mu^{(\varepsilon)}\) converges in law to
+            \(\mu\mapsto F_\mu\). We treat the kernels as distributions in
+            their two space–time endpoints and use uniform convergence on
+            compact intervals of positive scales.
           </p>
-          <div class="display-math" id="force-trajectory-space">
-            \[
-            C_{\rm loc}\bigl((0,\infty);H^{-3-\eta}_{\rm loc}(\mathbb R^6)\bigr),
-            \qquad \eta&gt;0.
-            \tag{0.8}
-            \]
-          </div>
           <p>
-            On endpoint tests the limiting force satisfies
+            As the scale changes, the force compensates for the change in
+            \(G_\mu\). On test functions of the two endpoints, this gives the
+            quadratic equation
           </p>
           <div class="display-math" id="force-flow-equation">
             \[
-            \frac{\mathrm dF_\mu}{\mathrm d\log\mu}
-            =-F_\mu\frac{\mathrm dG_\mu}{\mathrm d\log\mu}F_\mu .
-            \tag{0.9}
+            \frac{\mathrm d F_\mu}{\mathrm d\log\mu}
+            =-F_\mu\frac{\mathrm d G_\mu}{\mathrm d\log\mu}F_\mu.
             \]
           </div>
-          <p>
-            The cutoff amplitudes \(\beta_\mu^{(\varepsilon)}\) defined in <a href="#cutoff-amplitude">(4.8)</a> converge locally in \(C^1\) to \(\beta_\mu\). The normalized kernels \(V_\mu^{(\varepsilon)}=F_\mu^{(\varepsilon)}/\beta_\mu^{(\varepsilon)}\) converge in <a href="#force-trajectory-space">(0.8)</a> to \(V_\mu\). For real smooth compact endpoint tests \(\psi\),
+          <p id="variance-leading">
+            Let \(\psi\) be a real, smooth, compactly supported test function.
+            As \(\mu\downarrow0\), the second moment of the normalised force
+            tested against \(\psi\) tends to the integral of \(|\psi|^2\)
+            along the diagonal, where the two endpoints coincide.
           </p>
-          <div class="display-math" id="variance-leading">
-            \[
-            \mathbb E|V_\mu(\psi)|^2
-            =\int|\psi(s,x;s,x)|^2\,\mathrm ds\,\mathrm dx+O_\psi(\mu^2g_\mu)
-            \qquad(\mu\downarrow0).
-            \tag{0.10}
-            \]
-          </div>
+          <details id="cutoff-amplitude">
+            <summary>Normalisation and second moment</summary>
+            <p>
+              As \(\varepsilon\downarrow0\), the cut-off amplitudes
+              \(\beta_\mu^{(\varepsilon)}\) converge to \(\beta_\mu\) locally
+              in \(C^1\). The normalised kernels
+              \(F_\mu^{(\varepsilon)}/\beta_\mu^{(\varepsilon)}\) converge in law
+              to \(V_\mu=F_\mu/\beta_\mu\) in the same topology as the forces.
+              With \(g_\mu=\beta_\mu^2\), the second moment satisfies
+            </p>
+            <div class="display-math">
+              \[
+              \begin{aligned}
+              \mathbb E|V_\mu(\psi)|^2
+              &=\int |\psi(r,x;r,x)|^2\,\mathrm dr\,\mathrm dx\\
+              &\quad +O_\psi(\mu^2g_\mu)
+              \quad(\mu\downarrow0).
+              \end{aligned}
+              \]
+            </div>
+          </details>
         </section>
+
         <section class="statement" aria-labelledby="limiting-forces">
-          <h5 id="limiting-forces">Corollary 1 (Solutions from the limiting forces).</h5>
+          <h3 id="limiting-forces">Corollary 1. A solution at every positive scale</h3>
           <p>
-            For initial time \(s\) and \(f\in C_c^\infty(\mathbb R^2)\), there is a jointly measurable scale trajectory \(u_\mu(s,\cdot;f,\cdot)\) in local space-time distributions on the probability space of the force. It is continuous in probability in scale. For each \(\mu&gt;0\) it satisfies almost surely on tests
+            Let \(h\) be the free heat evolution of \(f\) from time \(s\).
+            On the probability space of the limiting forces, we can construct
+            a jointly measurable family of fields \(u_\mu\). As space–time
+            distributions, these fields vary continuously in probability
+            with \(\mu\). For each \(\mu&gt;0\), the following equation holds
+            almost surely on test functions.
           </p>
           <div class="display-math" id="effective-solution">
             \[
-            u_\mu=h+G_\mu F_\mu[u_\mu]\,.
-            \tag{0.11}
+            u_\mu=h+G_\mu F_\mu[u_\mu].
             \]
           </div>
-        </section>
-        <p>
-          Proposition 8.1 gives the linear action of \(F_\mu\) on the effective field. In the increment \(z=u_\mu-h\), this action is affine, with \(F_\mu[h+z]=F_\mu[h]+F_\mu[z]\).
-        </p>
-        <section class="statement" aria-labelledby="shf-spde">
-          <h5 id="shf-spde">Theorem 2 (An SPDE for the stochastic heat flow).</h5>
           <p>
-            Fix the initial time \(s\) and profile \(f\in C_c^\infty(\mathbb R^2)\). As \(\mu\downarrow0\), on the probability space of the force trajectory,
+            Both \(F_\mu\) and \(u_\mu\) change with the scale, but the source
+            term stays the same. In fact, \(F_\mu[u_\mu]=F_\infty[h]\), where
+            \(F_\infty\) includes the response from all time lags.
+          </p>
+        </section>
+
+        <section class="statement" aria-labelledby="shf-spde">
+          <h3 id="shf-spde">Theorem 2. A heat equation for the critical flow</h3>
+          <p>
+            Now let \(\mu\downarrow0\). Fix \(t&gt;s\) and a smooth, compactly
+            supported spatial test function \(g\). The pairing with \(g\)
+            converges in mean square on the same probability space.
           </p>
           <div class="display-math">
             \[
-            \langle u_\mu(t),g\rangle\longrightarrow\langle u_0(t),g\rangle
-            \quad\text{in }L^2\quad
-            \bigl(t&gt;s,\ g\in C_c^\infty(\mathbb R^2)\bigr).
+            \langle u_\mu(t),g\rangle
+            \xrightarrow{L^2}\langle u_0(t),g\rangle.
             \]
           </div>
           <p>
-            The limit \(u_0\) is the field obtained by applying \(\mathsf{SHF}(\vartheta)\) to \(f\) at time \(s\), and satisfies
+            The critical flow applied to \(f\) gives exactly this limit.
+            Its pairing with \(g\) is
+            \(\int f(x)g(y)\,\mathsf{SHF}_{s,t}^{\vartheta}(\mathrm dx,\mathrm dy)\).
+            Restoring the full heat propagator gives \(u_0=h+G F_\infty[h]\).
+            Thus \(u_0\) solves
           </p>
           <div class="display-math" id="limit-equation">
             \[
-            \left(\partial_t-\tfrac12\Delta\right)u_0=F_\infty[h]\,,\qquad
-            t&gt;s\,,\qquad u_0(s)=f\,.
-            \tag{0.12}
+            \left(\partial_t-\tfrac12\Delta\right)u_0=F_\infty[h],
+            \quad t&gt;s.
             \]
           </div>
           <p>
-            Here \(h\) is the free heat evolution and \(F_\infty\) is the limiting force for the full propagator \(G\). The equation holds in distributions and the initial trace holds on spatial tests. The same \(F_\infty\) works for every \(s\) and \(f\).
+            The equation holds in the sense of distributions.
+            The initial condition \(u_0(s)=f\) holds on spatial test functions.
+            The same \(F_\infty\) works for every \(s\) and \(f\).
           </p>
         </section>
-        <h5>Remark (Fixed observation scale).</h5>
+
+        <h3>Accuracy at a fixed observation scale</h3>
         <p>
-          To compare observations at different scales, we measure space in units of \(\mu\) and time in units of \(\mu^2\), so that the same tests and times describe each observation in the rescaled coordinates.
-          Fix \(\mu&gt;0\), \(s&lt;t\), and \(f,g\in C_c^\infty(\mathbb R^2)\). Start both \(u_\nu\) and \(u_0\) at time \(\mu^2s\) from \(f(\cdot/\mu)\). By Theorem <a href="#shf-spde">2</a> and the scaling law <a href="https://arxiv.org/html/2412.10311#S10.SS1">[3, Theorem 10.1]</a>, the pairings
+          Fix a length \(a&gt;0\). Start both fields at time \(a^2s\) from
+          \(f(\cdot/a)\) and observe them at time \(a^2t\).
+          By the <a href="https://arxiv.org/html/2412.10311#S10.SS1">scaling law of
+          Caravenna, Sun and Zygouras (Theorem 10.1)</a>, the rescaled flow
+          has parameter \(\vartheta_a=\vartheta+2\log a\).
         </p>
-        <div class="display-math">
-          \[
-          \mathsf{SHF}^{\vartheta_\mu}_{s,t}(f,g)
-          :=\mu^{-2}\langle u_0(\mu^2t),g(\cdot/\mu)\rangle,
-          \qquad \vartheta_\mu=\vartheta+2\log\mu,
-          \]
-        </div>
+        <p id="observation-error">
+          Replacing \(u_0\) by \(u_\mu\) in the observation
+          \(a^{-2}\langle u_0(a^2t),g(\cdot/a)\rangle\) gives a root mean square
+          error of at most
+          \(C_{\vartheta_a,t-s}\|f\|_\infty\|g\|_2\,\mu/a\)
+          for \(0&lt;\mu&lt;a\).
+        </p>
         <p>
-          realize \(\mathsf{SHF}(\vartheta_\mu)\) on the probability space of the force trajectory. For \(0&lt;\nu&lt;\mu\),
+          For the precise statements, see
+          <a href="raw/she-to-shf.pdf#page=3">page 3 of the manuscript</a>.
+          The <a href="raw/">Raw page</a> contains the proposed proof.
         </p>
-        <div class="display-math" id="observation-error">
-          \[
-          \bigl\|\mu^{-2}\langle u_\nu(\mu^2t),g(\cdot/\mu)\rangle
-          -\mathsf{SHF}^{\vartheta_\mu}_{s,t}(f,g)\bigr\|_{L^2}
-          \le C_{\vartheta_\mu,t-s}\|f\|_\infty\|g\|_2\frac{\nu}{\mu}\,.
-          \tag{0.13}
-          \]
-        </div>
-      </section>
+      </div>
     </main>
   </div>
 </body>
