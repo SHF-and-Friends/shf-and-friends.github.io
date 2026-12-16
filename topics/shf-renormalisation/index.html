@@ -51,34 +51,26 @@
       <div class="research-results">
         <h3 id="shf-from-she">Two scales in the stochastic heat equation</h3>
         <p>
-          We start the Itô stochastic heat equation on \(\mathbb R^2\) at time
-          \(s\) with a smooth, compactly supported profile \(f\).
-          We smooth the multiplicative space–time white noise in space at
-          scale \(\varepsilon\). Its strength depends on \(\varepsilon\) and a
-          fixed critical parameter \(\vartheta\in\mathbb R\).
+          On \(\mathbb R^2\), consider the Itô stochastic heat equation with
+          \(u(s)=f\), where \(f\) is smooth and compactly supported.
         </p>
-        <details>
-          <summary>The equation and the critical noise strength</summary>
-          <p>
-            Let \(p_r\) be the heat kernel for \(\tfrac12\Delta\).
-            We convolve space–time white noise with \(p_{\varepsilon^2/2}\)
-            in space only to obtain \(\xi^{(\varepsilon)}\).
-            The microscopic field \(u\) starts from \(u(s)=f\) and solves
-          </p>
-          <div class="display-math">
-            \[
-            \mathrm du=\tfrac12\Delta u\,\mathrm dt
-            +\beta_\varepsilon u\,\xi^{(\varepsilon)}(\mathrm dt).
-            \]
-          </div>
-          <p>For small \(\varepsilon&gt;0\), we choose \(\beta_\varepsilon&gt;0\) so that</p>
-          <div class="display-math">
-            \[
-            \beta_\varepsilon^{-2}
-            =\frac{2\log(1/\varepsilon)-\vartheta}{4\pi}.
-            \]
-          </div>
-        </details>
+        <div class="display-math">
+          \[
+          \mathrm d u=\tfrac12\Delta u\,\mathrm dt
+          +\beta_\varepsilon u\,\xi^{(\varepsilon)}(\mathrm dt).
+          \]
+        </div>
+        <p>
+          Here \(\xi^{(\varepsilon)}\) is space–time white noise smoothed in
+          space at scale \(\varepsilon\). For fixed \(\vartheta\in\mathbb R\)
+          and small \(\varepsilon&gt;0\), we choose the weak coupling
+          \(\beta_\varepsilon&gt;0\) so that
+        </p>
+        <div class="display-math">
+          \[
+          \beta_\varepsilon^2=\frac{4\pi}{2\log(1/\varepsilon)-\vartheta}.
+          \]
+        </div>
         <p>
           At a second scale \(\mu&gt;\varepsilon\), a smooth cut-off splits the
           heat propagator \(G\) into two parts. We retain the long time lags
@@ -108,39 +100,27 @@
             =-F_\mu\frac{\mathrm d G_\mu}{\mathrm d\log\mu}F_\mu.
             \]
           </div>
-          <p id="variance-leading">
-            Let \(\psi\) be a real, smooth, compactly supported test function.
-            As \(\mu\downarrow0\), the second moment of the normalised force
-            tested against \(\psi\) tends to the integral of \(|\psi|^2\)
-            along the diagonal, where the two endpoints coincide.
-          </p>
-          <details id="cutoff-amplitude">
-            <summary>Normalisation and second moment</summary>
-            <p>
-              As \(\varepsilon\downarrow0\), the cut-off amplitudes
-              \(\beta_\mu^{(\varepsilon)}\) converge to \(\beta_\mu\) locally
-              in \(C^1\). The normalised kernels
-              \(F_\mu^{(\varepsilon)}/\beta_\mu^{(\varepsilon)}\) converge in law
-              to \(V_\mu=F_\mu/\beta_\mu\) in the same topology as the forces.
-              With \(g_\mu=\beta_\mu^2\), the second moment satisfies
-            </p>
-            <div class="display-math">
-              \[
-              \begin{aligned}
-              \mathbb E|V_\mu(\psi)|^2
-              &=\int |\psi(r,x;r,x)|^2\,\mathrm dr\,\mathrm dx\\
-              &\quad +O_\psi(\mu^2g_\mu)
-              \quad(\mu\downarrow0).
-              \end{aligned}
-              \]
-            </div>
-          </details>
         </section>
+
+        <p>
+          Let \(p_r\) denote the heat kernel of \(\tfrac12\Delta\) at time
+          \(r&gt;0\). For \(t&gt;s\), the free heat evolution of \(f\) is the
+          spatial convolution
+        </p>
+        <div class="display-math">
+          \[
+          (p_{t-s}*f)(x)
+          =\int_{\mathbb R^2}p_{t-s}(x-y)f(y)\,\mathrm dy.
+          \]
+        </div>
+        <p>
+          We write \(p_{\cdot-s}*f\) for this evolution and set it to zero
+          for \(t\leq s\).
+        </p>
 
         <section class="statement" aria-labelledby="limiting-forces">
           <h3 id="limiting-forces">Corollary 1. A solution at every positive scale</h3>
           <p>
-            Let \(h\) be the free heat evolution of \(f\) from time \(s\).
             On the probability space of the limiting forces, we can construct
             a jointly measurable family of fields \(u_\mu\). As space–time
             distributions, these fields vary continuously in probability
@@ -149,14 +129,18 @@
           </p>
           <div class="display-math" id="effective-solution">
             \[
-            u_\mu=h+G_\mu F_\mu[u_\mu].
+            u_\mu=p_{\cdot-s}*f+G_\mu F_\mu[u_\mu].
             \]
           </div>
           <p>
-            Both \(F_\mu\) and \(u_\mu\) change with the scale, but the source
-            term stays the same. In fact, \(F_\mu[u_\mu]=F_\infty[h]\), where
-            \(F_\infty\) includes the response from all time lags.
+            The source term is the same at every scale. The operator
+            \(F_\infty\) includes the response from all time lags and gives
           </p>
+          <div class="display-math">
+            \[
+            F_\mu[u_\mu]=F_\infty[p_{\cdot-s}*f].
+            \]
+          </div>
         </section>
 
         <section class="statement" aria-labelledby="shf-spde">
@@ -176,37 +160,29 @@
             The critical flow applied to \(f\) gives exactly this limit.
             Its pairing with \(g\) is
             \(\int f(x)g(y)\,\mathsf{SHF}_{s,t}^{\vartheta}(\mathrm dx,\mathrm dy)\).
-            Restoring the full heat propagator gives \(u_0=h+G F_\infty[h]\).
-            Thus \(u_0\) solves
+            Restoring the full heat propagator gives
           </p>
-          <div class="display-math" id="limit-equation">
+          <div class="display-math">
             \[
-            \left(\partial_t-\tfrac12\Delta\right)u_0=F_\infty[h],
-            \quad t&gt;s.
+            u_0=p_{\cdot-s}*f+G F_\infty[p_{\cdot-s}*f].
             \]
           </div>
           <p>
-            The equation holds in the sense of distributions.
+            Thus for \(t&gt;s\), \(u_0\) solves the following equation in the
+            sense of distributions.
+          </p>
+          <div class="display-math" id="limit-equation">
+            \[
+            \left(\partial_t-\tfrac12\Delta\right)u_0
+            =F_\infty[p_{\cdot-s}*f].
+            \]
+          </div>
+          <p>
             The initial condition \(u_0(s)=f\) holds on spatial test functions.
             The same \(F_\infty\) works for every \(s\) and \(f\).
           </p>
         </section>
 
-        <h3>Accuracy at a fixed observation scale</h3>
-        <p>
-          Fix a length \(a&gt;0\). Start both fields at time \(a^2s\) from
-          \(f(\cdot/a)\) and observe them at time \(a^2t\).
-          By the <a href="https://arxiv.org/html/2412.10311#S10.SS1">scaling law of
-          Caravenna, Sun and Zygouras (Theorem 10.1)</a>, the rescaled flow
-          has parameter \(\vartheta_a=\vartheta+2\log a\).
-        </p>
-        <p id="observation-error">
-          Replacing \(u_0\) by \(u_\mu\) in the observation
-          \(a^{-2}\langle u_0(a^2t),g(\cdot/a)\rangle\) gives a root mean square
-          error of at most
-          \(C_{\vartheta_a,t-s}\|f\|_\infty\|g\|_2\,\mu/a\)
-          for \(0&lt;\mu&lt;a\).
-        </p>
         <p>
           For the precise statements, see
           <a href="raw/she-to-shf.pdf#page=3">page 3 of the manuscript</a>.

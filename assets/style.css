@@ -101,10 +101,6 @@ a:focus-visible {
   min-width: max-content;
 }
 
-.research-results summary {
-  cursor: pointer;
-}
-
 .research-results .statement {
   margin: 1.25em 0;
   padding-left: 1em;
