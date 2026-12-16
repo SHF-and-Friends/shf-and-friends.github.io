@@ -93,14 +93,6 @@ a:focus-visible {
   font-size: 1.17rem;
 }
 
-.research-results .display-math {
-  overflow-x: auto;
-}
-
-.research-results .display-math mjx-container[display="true"] {
-  min-width: max-content;
-}
-
 .research-results .statement {
   margin: 1.25em 0;
   padding-left: 1em;
