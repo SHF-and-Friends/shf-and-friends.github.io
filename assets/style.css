@@ -93,6 +93,19 @@ a:focus-visible {
   font-size: 1.17rem;
 }
 
+.flow-limit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  row-gap: 0.4em;
+  margin: 1em 0;
+}
+
+.research-results .flow-limit mjx-container[display="true"] {
+  margin: 0;
+}
+
 .research-results .statement {
   margin: 1.25em 0;
   padding-left: 1em;

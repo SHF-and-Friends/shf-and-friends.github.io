@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RG for SHF · SHF and Friends</title>
-  <link rel="stylesheet" href="../../assets/style.css?v=3e0af76">
+  <link rel="stylesheet" href="../../assets/style.css?v=69b0f25">
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js"></script>
 </head>
 <body>
@@ -36,10 +36,9 @@
         the critical two-dimensional stochastic heat flow?
       </p>
       <p>
-        The proposed renormalisation group construction gives a heat equation
-        for the critical two-dimensional stochastic heat flow (SHF).
-        A single random linear operator determines the forcing term for all
-        initial times and all smooth, compactly supported initial profiles.
+        A proposed renormalisation group construction gives a heat equation
+        for the critical two-dimensional stochastic heat flow (SHF), where a
+        single random linear operator determines the forcing term.
       </p>
       <p class="authors">
         Leonard Ferdinand (tbc),
@@ -60,10 +59,8 @@
         </p>
         <div class="display-math">
           \[
-          \begin{aligned}
-          \mathrm d u&=\tfrac12\Delta u\,\mathrm dt\\
-          &\quad+\beta_\varepsilon u\,\xi^{(\varepsilon)}(\mathrm dt)
-          \end{aligned}
+          \mathrm d u=\tfrac12\Delta u\,\mathrm dt
+          +\beta_\varepsilon u\,\xi^{(\varepsilon)}(\mathrm dt)
           \]
         </div>
         <p>
@@ -176,13 +173,13 @@
             \(f\). More precisely, fix \(t&gt;0\) and
             \(g\in C_c^\infty(\mathbb R^2)\). As \(\mu\downarrow0\),
           </p>
-          <div class="display-math">
+          <div class="display-math flow-limit">
             \[
-            \begin{gathered}
             \langle u_\mu(t),g\rangle
-            \xrightarrow{L^2}\langle u_0(t),g\rangle\\
-            =\int f(x)g(y)\,\mathsf{SHF}_{0,t}^{\vartheta}(\mathrm dx,\mathrm dy).
-            \end{gathered}
+            \xrightarrow{L^2}\langle u_0(t),g\rangle
+            \]
+            \[
+            {}=\int f(x)g(y)\,\mathsf{SHF}_{0,t}^{\vartheta}(\mathrm dx,\mathrm dy).
             \]
           </div>
           <p>
