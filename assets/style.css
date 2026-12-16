@@ -88,6 +88,29 @@ a:focus-visible {
   margin-top: 0.85em;
 }
 
+.research-results > h3 {
+  margin-top: 1.75em;
+  font-size: 1.17rem;
+}
+
+.research-results .display-math {
+  overflow-x: auto;
+}
+
+.research-results .display-math mjx-container[display="true"] {
+  min-width: max-content;
+}
+
+.research-results summary {
+  cursor: pointer;
+}
+
+.research-results .statement {
+  margin: 1.25em 0;
+  padding-left: 1em;
+  border-left: 2px solid #d8cfc4;
+}
+
 .tumbleweed summary {
   cursor: pointer;
 }
