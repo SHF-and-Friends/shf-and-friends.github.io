@@ -32,10 +32,8 @@
         <a href="raw/">Raw</a>
       </nav>
       <p>
-        The proposed renormalisation group construction gives a heat equation
-        for the critical two-dimensional stochastic heat flow (SHF).
-        A single random linear operator determines the forcing term for all
-        initial times and all smooth, compactly supported initial profiles.
+        How can renormalisation group ideas help explain the construction of
+        the critical two-dimensional stochastic heat flow?
       </p>
       <p class="authors">
         Leonard Ferdinand (tbc),
@@ -49,22 +47,23 @@
       <p><em>Anyone is welcome to join and contribute. Please contact anyone in the list above.</em></p>
 
       <div class="research-results">
-        <h3 id="shf-from-she">Two scales in the stochastic heat equation</h3>
+        <h3 id="shf-from-she">The effective equation</h3>
         <p>
-          On \(\mathbb R^2\), consider the Itô stochastic heat equation with
-          \(u(s)=f\), where \(f\) is smooth and compactly supported.
+          Let \(f\in C_c^\infty(\mathbb R^2)\) and consider the stochastic
+          heat equation
         </p>
         <div class="display-math">
           \[
           \mathrm d u=\tfrac12\Delta u\,\mathrm dt
-          +\beta_\varepsilon u\,\xi^{(\varepsilon)}(\mathrm dt).
+          +\beta_\varepsilon u\,\xi^{(\varepsilon)}(\mathrm dt)
           \]
         </div>
         <p>
-          Here \(\xi^{(\varepsilon)}\) is space–time white noise smoothed in
-          space at scale \(\varepsilon\). For fixed \(\vartheta\in\mathbb R\)
-          and small \(\varepsilon&gt;0\), we choose the weak coupling
-          \(\beta_\varepsilon&gt;0\) so that
+          with initial datum \(u(0)=f\). Here \(\xi^{(\varepsilon)}\) denotes
+          space–time white noise mollified in space at scale \(\varepsilon\).
+          We interpret the equation in the Itô sense. For fixed
+          \(\vartheta\in\mathbb R\) and \(\varepsilon&gt;0\) sufficiently small,
+          we choose the coupling constant \(\beta_\varepsilon&gt;0\) such that
         </p>
         <div class="display-math">
           \[
@@ -72,27 +71,52 @@
           \]
         </div>
         <p>
-          At a second scale \(\mu&gt;\varepsilon\), a smooth cut-off splits the
-          heat propagator \(G\) into two parts. We retain the long time lags
-          in \(G_\mu\). The effective force \(F_\mu^{(\varepsilon)}\) combines
-          the direct noise term with the response from shorter lags of order
-          \(\mu^2\) or less. The construction uses a cubic
-          recursion and a contraction argument for the remainder.
+          Let \(p_t\) denote the heat kernel associated with \(\tfrac12\Delta\)
+          and write \(h(t)=p_t*f\) for \(t&gt;0\). We extend \(h\) by zero to
+          \(t\leq0\). If \(G\) denotes space–time convolution with the heat
+          kernel, the mild formulation reads
+        </p>
+        <div class="display-math">
+          \[
+          u=h+G\bigl(\beta_\varepsilon u\,\xi^{(\varepsilon)}\bigr).
+          \]
+        </div>
+        <p>
+          We now fix a scale \(\mu&gt;\varepsilon\) and introduce a smooth
+          cut-off in the heat kernel \(p_r\) for times \(r\) of order
+          \(\mu^2\) or smaller. Denote by \(G_\mu\) the convolution with
+          the truncated kernel and set
+        </p>
+        <div class="display-math">
+          \[
+          u_\mu^{(\varepsilon)}
+          =h+G_\mu\bigl(\beta_\varepsilon u\,\xi^{(\varepsilon)}\bigr).
+          \]
+        </div>
+        <p>
+          The right-hand side still involves \(u\). How do we obtain a closed
+          equation for \(u_\mu^{(\varepsilon)}\)? By expressing the difference
+          \(u-u_\mu^{(\varepsilon)}\) in terms of \(u_\mu^{(\varepsilon)}\)
+          we obtain a random linear operator
+          \(F_\mu^{(\varepsilon)}\), the <em>effective force</em>, such that
+        </p>
+        <div class="display-math">
+          \[
+          u_\mu^{(\varepsilon)}
+          =h+G_\mu F_\mu^{(\varepsilon)}[u_\mu^{(\varepsilon)}].
+          \]
+        </div>
+        <p>
+          To construct the effective force we use a cubic recursion and
+          solve a fixed point problem for the remainder by contraction.
         </p>
 
         <section class="statement" aria-labelledby="force-trajectory">
-          <h3 id="force-trajectory">Theorem 1. The effective force converges as the smoothing vanishes</h3>
+          <h3 id="force-trajectory">Theorem 1. The flow of the effective force</h3>
           <p id="force-trajectory-space">
-            First let \(\varepsilon\downarrow0\). The entire trajectory
-            \(\mu\mapsto F_\mu^{(\varepsilon)}\) converges in law to
-            \(\mu\mapsto F_\mu\). We treat the kernels as distributions in
-            their two space–time endpoints and use uniform convergence on
-            compact intervals of positive scales.
-          </p>
-          <p>
-            As the scale changes, the force compensates for the change in
-            \(G_\mu\). On test functions of the two endpoints, this gives the
-            quadratic equation
+            As \(\varepsilon\downarrow0\), the effective forces
+            \((F_\mu^{(\varepsilon)})_{\mu&gt;0}\) converge in law to a process
+            \((F_\mu)_{\mu&gt;0}\) which solves
           </p>
           <div class="display-math" id="force-flow-equation">
             \[
@@ -100,94 +124,74 @@
             =-F_\mu\frac{\mathrm d G_\mu}{\mathrm d\log\mu}F_\mu.
             \]
           </div>
+          <p>
+            We understand this identity in the sense of distributions in
+            the two space–time variables of the kernel.
+          </p>
         </section>
 
-        <p>
-          Let \(p_r\) denote the heat kernel of \(\tfrac12\Delta\) at time
-          \(r&gt;0\). For \(t&gt;s\), the free heat evolution of \(f\) is the
-          spatial convolution
-        </p>
-        <div class="display-math">
-          \[
-          (p_{t-s}*f)(x)
-          =\int_{\mathbb R^2}p_{t-s}(x-y)f(y)\,\mathrm dy.
-          \]
-        </div>
-        <p>
-          We write \(p_{\cdot-s}*f\) for this evolution and set it to zero
-          for \(t\leq s\).
-        </p>
-
         <section class="statement" aria-labelledby="limiting-forces">
-          <h3 id="limiting-forces">Corollary 1. A solution at every positive scale</h3>
+          <h3 id="limiting-forces">Corollary 1. Solutions of the effective equation</h3>
           <p>
-            On the probability space of the limiting forces, we can construct
-            a jointly measurable family of fields \(u_\mu\). As space–time
-            distributions, these fields vary continuously in probability
-            with \(\mu\). For each \(\mu&gt;0\), the following equation holds
-            almost surely on test functions.
+            On the probability space of \((F_\mu)_{\mu&gt;0}\) there exists a
+            jointly measurable family of space–time distributions
+            \((u_\mu)_{\mu&gt;0}\), continuous in probability in \(\mu\).
+            For each \(\mu&gt;0\) we have, almost surely,
           </p>
           <div class="display-math" id="effective-solution">
             \[
-            u_\mu=p_{\cdot-s}*f+G_\mu F_\mu[u_\mu].
+            u_\mu=h+G_\mu F_\mu[u_\mu].
             \]
           </div>
-          <p>
-            The source term is the same at every scale. The operator
-            \(F_\infty\) includes the response from all time lags and gives
-          </p>
-          <div class="display-math">
-            \[
-            F_\mu[u_\mu]=F_\infty[p_{\cdot-s}*f].
-            \]
-          </div>
-        </section>
-
-        <section class="statement" aria-labelledby="shf-spde">
-          <h3 id="shf-spde">Theorem 2. A heat equation for the critical flow</h3>
-          <p>
-            Now let \(\mu\downarrow0\). Fix \(t&gt;s\) and a smooth, compactly
-            supported spatial test function \(g\). The pairing with \(g\)
-            converges in mean square on the same probability space.
-          </p>
-          <div class="display-math">
-            \[
-            \langle u_\mu(t),g\rangle
-            \xrightarrow{L^2}\langle u_0(t),g\rangle.
-            \]
-          </div>
-          <p>
-            The critical flow applied to \(f\) gives exactly this limit.
-            Its pairing with \(g\) is
-            \(\int f(x)g(y)\,\mathsf{SHF}_{s,t}^{\vartheta}(\mathrm dx,\mathrm dy)\).
-            Restoring the full heat propagator gives
-          </p>
-          <div class="display-math">
-            \[
-            u_0=p_{\cdot-s}*f+G F_\infty[p_{\cdot-s}*f].
-            \]
-          </div>
-          <p>
-            Thus for \(t&gt;s\), \(u_0\) solves the following equation in the
-            sense of distributions.
-          </p>
-          <div class="display-math" id="limit-equation">
-            \[
-            \left(\partial_t-\tfrac12\Delta\right)u_0
-            =F_\infty[p_{\cdot-s}*f].
-            \]
-          </div>
-          <p>
-            The initial condition \(u_0(s)=f\) holds on spatial test functions.
-            The same \(F_\infty\) works for every \(s\) and \(f\).
-          </p>
         </section>
 
         <p>
-          For the precise statements, see
-          <a href="raw/she-to-shf.pdf#page=3">page 3 of the manuscript</a>.
-          The <a href="raw/">Raw page</a> contains the proposed proof.
+          The point is that \(F_\mu[u_\mu]\) is independent of \(\mu\).
+          To see what this gives, consider the case \(G_\infty=0\).
+          The effective equation then reduces to \(u_\infty=h\). Thus
+          \(F_\mu[u_\mu]=F_\infty[h]\) and
         </p>
+        <div class="display-math">
+          \[
+          u_\mu=h+G_\mu F_\infty[h].
+          \]
+        </div>
+        <p>
+          It remains to let \(\mu\downarrow0\) and identify the limit.
+        </p>
+
+        <section class="statement" aria-labelledby="shf-spde">
+          <h3 id="shf-spde">Theorem 2. A heat equation for the critical stochastic heat flow</h3>
+          <p>
+            Let \(u_0=h+G F_\infty[h]\). Then \(u_0\) is the critical
+            stochastic heat flow with parameter \(\vartheta\) applied to
+            \(f\). More precisely, fix \(t&gt;0\) and
+            \(g\in C_c^\infty(\mathbb R^2)\). As \(\mu\downarrow0\),
+          </p>
+          <div class="display-math">
+            \[
+            \begin{gathered}
+            \langle u_\mu(t),g\rangle
+            \xrightarrow{L^2}\langle u_0(t),g\rangle\\
+            =\int f(x)g(y)\,\mathsf{SHF}_{0,t}^{\vartheta}(\mathrm dx,\mathrm dy).
+            \end{gathered}
+            \]
+          </div>
+          <p>
+            In particular, \(u_0\) solves the equation
+          </p>
+          <div class="display-math" id="limit-equation">
+            \[
+            \left(\partial_t-\tfrac12\Delta\right)u_0=F_\infty[h]
+            \]
+          </div>
+          <p>
+            in the sense of distributions on \((0,\infty)\times\mathbb R^2\).
+            The initial condition \(u_0(0)=f\) holds against spatial test
+            functions. The same operator \(F_\infty\) works for every
+            initial datum \(f\).
+          </p>
+        </section>
       </div>
     </main>
   </div>
